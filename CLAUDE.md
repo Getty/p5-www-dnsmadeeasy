@@ -29,7 +29,7 @@ hazards are in `.claude/rules/www-dnsmadeeasy-rules.md`.
 | Write/extend fixture-backed tests | `www-dnsmadeeasy-test-writer` |
 | Pre-release CPAN audit | `www-dnsmadeeasy-release-manager` |
 
-The agents carry their conventions via `briefing.skills` (see `.claude/agents/`); the
+The agents carry their conventions via `skills:` (see `.claude/agents/`); the
 main agent delegates rather than loading them. Skill sources live under `.claude/skills/`
 (`www-dnsmadeeasy-core` for architecture; `getty-perl-*` for house Perl/Moo/release
 conventions). Coordination runs on the `karr` board (`refs/karr/*`).
