@@ -1,0 +1,41 @@
+---
+claimed_at: 2026-12-04T11:42:59Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T11:42:59Z
+created: 2026-12-04T09:04:23Z
+id: 12
+priority: high
+started: 2026-12-04T11:42:59Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.100 CPAN Testers: the FAIL reports of WWW-DNSMadeEasy 0.100'
+updated: 2026-12-04T11:42:59Z
+---
+
+WWW-DNSMadeEasy 0.100 on CPAN Testers (2026-12-04): 2 FAIL, 497 PASS. The causes below are grouped by the first failing file and its first message; they are leads, not findings.
+
+Groups (count, first failing file :: first message; perl/OS):
+  2x t/00-load.t :: at t/00-load.t line 8.
+     5.8.9/freebsd, 5.8.9/linux
+
+Coordinator's reading: perl 5.8.9: Can't locate feature.pm. No minimum perl declared; find the real floor and declare it.
+
+Commits on main since 0.100 that touch a failing test file (may already cover a cause; confirm against the reports):
+t/00-load.t
+  beb9e41 Move V1/V2 domain entry methods into Moo roles
+  99db8a8 Add Monitor and Response to load tests
+
+Done: every cause either fixed here (test red before, green after) or shown to be fixed on main already (name the commit) or a genuine platform limit (skip with reason, only there). Full suite green.
+
+2026-12-04 10:53 WIP: both FAIL reports (5.8.9 linux/freebsd) read in full — one cause: 'Can't locate feature.pm' (use feature 'say' in WWW/DNSMadeEasy.pm, Monitor.pm). perlver over lib+t on main: 5.10 only via use feature 'say' (DNSMadeEasy.pm, Monitor.pm — unused there) and // or //= (ManagedDomain.pm x4, ManagedDomain/Record.pm x2, t/lib/MockUA.pm x2); every other file 5.6. Deps' META floors: DateTime 5.008004, LWP/URI/HTTP-Message/Path-Tiny/Net-SSLeay 5.008001, rest lower. Decision: rewrite the 5.10 constructs (low effort, all prereqs run on 5.8) instead of declaring a 5.010 floor. Verify: full suite on perl:5.8 (5.8.9) container red before, green after.
+
+2026-12-04 10:57 WIP: rewrite in tree (uncommitted): say -> print in WWW/DNSMadeEasy.pm (WWW_DME_DEBUG output byte-identical old vs new, checked), unused use feature dropped in Monitor.pm, // and //= -> defined ?: in ManagedDomain.pm, ManagedDomain/Record.pm, t/lib/MockUA.pm; README 'Perl 5.10 or later' -> 'Perl 5.8.4 or later'. Host suite (5.40) green: 16 files, 121 tests. Decision: no 'requires perl' in cpanfile — after the rewrite the code's own floor (perlver) is 5.6, below every prereq; the effective floor 5.008004 is DateTime's and enforced by DateTime's META; only 5.8.9 is runnable here, so a declared 5.008004 could not be verified on that exact perl. Waiting for the perl:5.8 container run (old red / new green).
+
+2026-12-04 11:11 WIP, decision revised after measuring: the perl:5.8 container could not install the current prereq tree at all — HTML-Tagset 3.24 (perl 5.010001, via libwww-perl > HTML-Parser), Sub-Exporter 0.992 + Data-OptList 0.115 (perl 5.012, via String::CamelSnakeKebab), Test-Deep 1.205 (perl 5.012, via Test::Most). A metacpan walk of the full tree (configure/build/runtime of the latest releases) confirms: a fresh install needs perl 5.012, already 5.10.1 fails. So the precondition for the 5.8 rewrite ('everything else runs on the older perl') does not hold. The rewrite is backed out (patch kept locally); instead the floor of the code itself is declared: requires 'perl', '5.010' (perlver: // and use feature 'say' are 5.10.0, every other file 5.6). Not 5.012: that floor belongs to Sub-Exporter/Test-Deep and is declared there; a smoker with older preinstalled modules (like the two reporters) runs fine on 5.10. Test: t/16-prereqs.t pins the floor (red against the old cpanfile, checked); t/cpanfile.t skips the 'perl' line in its alphabetical check (perl stands first, fleet convention). Next: dzil build -> Makefile.PL on perl:5.8 must refuse (NA), full suite on perl:5.10 green.
+
+2026-12-04 11:36 Done in 67865bc (branch ct-1204): Declare perl 5.10 as the minimum perl version (k12). Cause (both reports, 5.8.9 linux+freebsd): use feature 'say' / // in lib, no floor declared -> fixed by requires 'perl', '5.010'. Evidence: dzil build -> META.json perl 5.010, Makefile.PL 'use 5.010' + MIN_PERL_VERSION; perl:5.8 (5.8.9): library still dies 'Can't locate feature.pm' as in the reports, Makefile.PL now stops 'Perl v5.10.0 required' (NA instead of FAIL); perl:5.10 (5.10.1): built dist make test 18 files/122 tests PASS, worktree prove -lr t/ 16/122 PASS (with Sub-Exporter 0.990, Data-OptList 0.113, Test-Deep 1.130 — the latest releases need 5.012); host 5.40 prove -lr t/ 16 files/122 tests PASS. Regression test: t/16-prereqs.t pins the floor, red against the old cpanfile (test 5), green now. t/cpanfile.t: the claim 'prereqs stand in alphabetical order' now covers modules only — the perl line stands first. Not on main before: beb9e41/99db8a8 only touched t/00-load.t's module list.
+
+2026-12-04 11:36 Also found: a fresh install from today's CPAN needs perl 5.012, not 5.10 — String::CamelSnakeKebab pulls Sub-Exporter 0.992/Data-OptList 0.115 (perl 5.012), the test prereq Test::Most pulls Test-Deep 1.205 (perl 5.012). Floors of other dists, declared there; not changed here. Also found: CI matrix (.github/workflows) tests only perl 5.36-5.40, nothing near the declared floor 5.010.
