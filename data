@@ -1,0 +1,17 @@
+{"action":"edit","agent":"k11-dnsmadeeasy","detail":"in-progress","task_id":11,"ts":"2026-10-20T16:33:22Z"}
+{"action":"edit","agent":"k11-dnsmadeeasy","detail":"in-progress","task_id":11,"ts":"2026-10-20T16:33:30Z"}
+{"action":"edit","agent":"k11-dnsmadeeasy","detail":"in-progress","task_id":11,"ts":"2026-10-20T16:33:35Z"}
+{"action":"handoff","agent":"k11-dnsmadeeasy","detail":"review","task_id":11,"ts":"2026-10-20T16:33:44Z"}
+{"action":"edit","agent":"k11-dnsmadeeasy","detail":"review","task_id":11,"ts":"2026-10-20T16:34:35Z"}
+{"action":"move","agent":"k11-dnsmadeeasy","detail":"done","task_id":11,"ts":"2026-10-20T16:37:53Z"}
+{"action":"edit","agent":"k11-dnsmadeeasy","detail":"done","task_id":11,"ts":"2026-10-20T16:37:56Z"}
+{"action":"edit","agent":"k11-dnsmadeeasy","detail":"done","task_id":11,"ts":"2026-10-20T16:45:07Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":12,"ts":"2026-12-04T09:04:23Z"}
+{"action":"move","agent":"ct-1204","detail":"in-progress","task_id":12,"ts":"2026-12-04T10:45:37Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":12,"ts":"2026-12-04T10:53:19Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":12,"ts":"2026-12-04T10:57:21Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":12,"ts":"2026-12-04T11:11:29Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":12,"ts":"2026-12-04T11:36:38Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":12,"ts":"2026-12-04T11:36:44Z"}
+{"action":"move","agent":"ct-1204","detail":"review","task_id":12,"ts":"2026-12-04T11:36:50Z"}
+{"action":"move","agent":"ct-1204","detail":"done","task_id":12,"ts":"2026-12-04T11:42:59Z"}
