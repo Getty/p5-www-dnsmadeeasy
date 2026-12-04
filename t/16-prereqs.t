@@ -24,6 +24,12 @@ like($cpanfile, qr/^requires 'HTTP::Request';/m,
 unlike($cpanfile, qr/^requires 'LWP';/m,
     'the LWP meta package is not required');
 
+# The code uses say and the defined-or operator, both new in perl 5.10. Without
+# a declared floor an older perl installs the distribution and then fails to
+# load it ("Can't locate feature.pm"); with it the installer stops up front.
+like($cpanfile, qr/^requires 'perl', '5\.010';/m,
+    'perl 5.010 is the declared minimum perl');
+
 unlike($cpanfile, qr/Data::Printer/,
     'Data::Printer is not a prereq');
 ok(!exists $INC{'Data/Printer.pm'},

@@ -33,6 +33,8 @@ for my $line ( $cpanfile->lines ) {
     }
     next unless $line =~ /^\s*requires\s+'([^']+)'/;
     my $module = $1;
+    # The perl floor is no module: it stands first, ahead of the sorted list.
+    next if $module eq 'perl';
     if ( $phase eq 'test' ) {
         $test{$module} = 1;
         push @test_order, $module;

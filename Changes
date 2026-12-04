@@ -22,6 +22,8 @@ Revision history for WWW-DNSMadeEasy
     wait ended as expected
   - Check the cpanfile in the test suite: every library the code loads is a
     declared prerequisite
+  - Declare perl 5.10 as the minimum perl version: an older perl now stops
+    at install time instead of failing to load the module
 
 0.100     2026-01-05 19:23:57Z
   - Switch default branch from master to main

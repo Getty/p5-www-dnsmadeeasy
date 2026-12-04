@@ -1,3 +1,5 @@
+requires 'perl', '5.010';
+
 requires 'DateTime';
 requires 'DateTime::Format::HTTP';
 requires 'Digest::HMAC';
